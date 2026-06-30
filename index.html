@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sistema Solar 3D — Johan Gonzalez Lemus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loading"><div class="ring"></div><span>Calculando órbitas…</span></div>
+
+<div id="scene-wrap"></div>
+
+<div class="hud-top">
+  <div class="brand">
+    <div class="eyebrow">Telemetría orbital</div>
+    <h1>Sistema Solar 3D</h1>
+    <div class="sub">Johan Gonzalez Lemus</div>
+  </div>
+  <div class="telemetry">
+    <div class="day" id="dayCounter">DÍA 0</div>
+    <div>≈ <b id="yearCounter">0.00</b> años terrestres</div>
+    <div>cuerpos rastreados: <b>9</b></div>
+  </div>
+</div>
+
+<div id="reticle">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="tag" id="reticleTag">TRACKING</div>
+</div>
+
+<div id="infoPanel">
+  <div class="close" id="closePanel">✕</div>
+  <div class="ptag" id="pTag">CUERPO CELESTE</div>
+  <div class="pname" id="pName">—</div>
+  <div class="stat-row"><span class="k">Distancia media al Sol</span><span class="v" id="pDist">—</span></div>
+  <div class="stat-row"><span class="k">Radio ecuatorial</span><span class="v" id="pRadius">—</span></div>
+  <div class="stat-row"><span class="k">Período orbital</span><span class="v" id="pPeriod">—</span></div>
+  <div class="stat-row"><span class="k">Excentricidad</span><span class="v" id="pEcc">—</span></div>
+  <div class="stat-row"><span class="k">Lunas conocidas</span><span class="v" id="pMoons">—</span></div>
+  <div class="fact" id="pFact">—</div>
+</div>
+
+<div class="hud-bottom">
+  <div class="ctrl-btn" id="playPause" title="Reproducir / pausar">
+    <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </div>
+  <div class="ctrl-btn" id="resetView" title="Vista general">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>
+  </div>
+
+  <div class="speed-block">
+    <span>VEL</span>
+    <input type="range" id="speedSlider" min="0" max="200" value="40">
+    <span class="speed-val" id="speedVal">4 d/s</span>
+  </div>
+
+  <div class="planet-rail" id="planetRail"></div>
+
+  <div class="toggles">
+    <label><input type="checkbox" id="toggleOrbits" checked> órbitas</label>
+    <label><input type="checkbox" id="toggleLabels" checked> etiquetas</label>
+  </div>
+</div>
+
+<!-- Three.js como script clásico: expone window.THREE para los módulos -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

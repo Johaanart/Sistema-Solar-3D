@@ -1,35 +1,30 @@
-# 🪐 Simulación 3D Interactiva del Sistema Solar
+# Sistema Solar 3D
 
-Simulación astronómica interactiva construida en **Python + Plotly**, que permite explorar los 8 planetas del sistema solar, sus órbitas elípticas y su movimiento relativo en el tiempo, con navegación libre de cámara (rotación, zoom y paneo).
+Simulación interactiva del sistema solar, renderizada en tiempo real en el navegador con Three.js y WebGL. Cámara libre, navegación por planeta y datos astronómicos reales.
+
+## Historial del proyecto
+
+La primera versión se hizo con Python y Plotly (`solar_system_sim.py`): un script que precalculaba 60 frames de la animación y los exportaba a un único HTML estático. Sirvió para tener algo desplegable rápido, pero tenía limitaciones de fondo — la más notoria, un error de escala donde el radio visual del Sol terminaba siendo más grande que la órbita de Mercurio, así que los planetas internos quedaban literalmente metidos dentro del Sol.
+
+Esa versión se conserva en `legacy/` como referencia.
+
+En la rama `refactor-threejs` se reescribió el proyecto sobre Three.js/WebGL, con estos cambios principales:
+
+- Corrección de la escala, para que cada órbita quede despejada del Sol y del resto de planetas.
+- Animación orbital continua en el cliente (60 fps) en vez de frames precalculados.
+- Cámara orbital manual (arrastrar para rotar, scroll para zoom) y clic directo sobre un planeta para enfocarlo, con panel de datos y la cámara seguíendolo en movimiento.
+- Identidad visual propia (HUD tipo telemetría) en vez de la plantilla por defecto de Plotly.
+- Código dividido en módulos con responsabilidad única (`css/`, `js/data.js`, `js/scene.js`, etc.) en vez de un solo script.
 
 ## Demo
-Abre `sistema_solar_3d.html` en cualquier navegador — no requiere instalación ni servidor.
 
-## Características
-
-- **Datos astronómicos reales**: distancias medias al Sol (UA), radios planetarios, períodos orbitales y excentricidad de cada órbita.
-- **Escalado inteligente**: las distancias y tamaños usan escalas logarítmica y de raíz cuadrada para que todo el sistema solar sea visible y navegable en una sola escena (a escala real, Mercurio sería invisible junto a Júpiter).
-- **Órbitas elípticas** calculadas con el Sol en el foco de la elipse (geometría kepleriana simplificada).
-- **Animación temporal** con slider y botón de reproducción para observar el movimiento orbital relativo de cada planeta.
-- **Anillos de Saturno** renderizados como geometría independiente.
-- **Fondo estrellado** generado proceduralmente.
-- **Cámara 3D libre**: rotación, zoom y paneo nativos de Plotly (clic + arrastrar, scroll para zoom).
-
-## Stack técnico
-
-- Python 3
-- Plotly (`graph_objects`, `Surface`, `Scatter3d`, animación por `Frames`)
-- NumPy (cálculo de geometría orbital y mallas esféricas)
-
-## Cómo ejecutarlo localmente
+El proyecto usa ES modules (`<script type="module">`), así que no se puede abrir con doble clic — el navegador bloquea los imports por seguridad cuando el archivo se abre directo desde el disco (`file://`). Hay que servirlo con algo:
 
 ```bash
-pip install plotly numpy
-python solar_system_sim.py
+python -m http.server 8000
+# abre http://localhost:8000
 ```
 
-Esto genera `sistema_solar_3d.html`, que puedes abrir directamente en tu navegador.
+O publicarlo en GitHub Pages (ver abajo).
 
-## Autor
-
-Johan Gonzalez Lemus — [LinkedIn](https://www.linkedin.com/in/johan-gonzalez-lemus) · [GitHub](https://github.com/Johaanart)
+## Arquitectura

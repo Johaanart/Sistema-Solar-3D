@@ -254,6 +254,6 @@ fig = go.Figure(
 # ----------------------------------------------------------------------
 # 7. EXPORTAR A HTML INTERACTIVO
 # ----------------------------------------------------------------------
-output_path = "/mnt/user-data/outputs/sistema_solar_3d.html"
+output_path = "sistema_solar_3d.html"
 fig.write_html(output_path, include_plotlyjs="cdn", full_html=True)
 print(f"Simulación exportada en: {output_path}")
